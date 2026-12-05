@@ -22,6 +22,7 @@ firmware-repository.
 
 - [Dynamische bronselectie](docs/dynamic-sources.md)
 - [Dynamische koelbronnen](docs/cooling.md)
+- [Stroom- en gasprijzen uit Home Assistant](docs/tariffs.md)
 
 De packages zijn optioneel. Zonder package werken de normale OpenQuatt-entiteiten
 en dashboards nog steeds.
@@ -45,7 +46,7 @@ Tot de eerste release is `main` gekoppeld aan de actuele `dev`-lijn van OpenQuat
 Wijzigingen aan het Home Assistant entity/API-contract worden in de
 [OpenQuatt-repository](https://github.com/OpenQuatt/OpenQuatt) beoordeeld op een
 bijbehorende companion-wijziging. Een companion-release mag pas als compatibel
-worden gemarkeerd nadat de vier dashboardvarianten en beide packages tegen dat
+worden gemarkeerd nadat de vier dashboardvarianten en de optionele packages tegen dat
 contract zijn gecontroleerd.
 
 ## Herkomst

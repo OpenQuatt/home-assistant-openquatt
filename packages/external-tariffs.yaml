@@ -1,0 +1,71 @@
+# Optional price proxies for OpenQuatt firmware with external tariff input.
+# Set a source as entity_id|valid_until_attribute. The entity state must be
+# the all-in import price; the attribute is the end of that same price.
+# Installation and examples: docs/tariffs.md
+
+input_text:
+  openquatt_source_electricity_tariff:
+    name: OpenQuatt source electricity tariff
+    icon: mdi:flash
+    mode: text
+    max: 150
+  openquatt_source_gas_tariff:
+    name: OpenQuatt source gas tariff
+    icon: mdi:fire
+    mode: text
+    max: 150
+
+template:
+  - sensor:
+      - name: OpenQuatt electricity tariff
+        unique_id: openquatt_electricity_tariff
+        icon: mdi:flash
+        state: >-
+          {% set selector = states('input_text.openquatt_source_electricity_tariff') | trim %}
+          {% set entity, attr = (selector.split('|', 1) + [''])[:2] | map('trim') | list %}
+          {% set issued = as_timestamp(now()) | int %}
+          {% if entity and attr and entity not in ['sensor.openquatt_electricity_tariff', 'sensor.openquatt_gas_tariff']
+                and has_value(entity) %}
+            {% set price = states(entity) | trim | replace(',', '.') | float(none) %}
+            {% set expiry = state_attr(entity, attr) %}
+            {% if expiry is not boolean and is_number(expiry) %}
+              {% set source_end = expiry | int(0) %}
+            {% else %}
+              {% set date = as_datetime(expiry, none) %}
+              {% set source_end = as_timestamp(date, 0) | int if date and date.tzinfo else 0 %}
+            {% endif %}
+            {% set valid_until = [source_end, issued + 900] | min %}
+            {% if price is not none and -10 <= price <= 10 and 0 < issued < valid_until <= source_end <= 4294967295 %}
+              {{ '%.6f,EUR-kWh,%d,%d' | format(price, issued, valid_until) }}
+            {% else %}
+              unavailable
+            {% endif %}
+          {% else %}
+            unavailable
+          {% endif %}
+      - name: OpenQuatt gas tariff
+        unique_id: openquatt_gas_tariff
+        icon: mdi:fire
+        state: >-
+          {% set selector = states('input_text.openquatt_source_gas_tariff') | trim %}
+          {% set entity, attr = (selector.split('|', 1) + [''])[:2] | map('trim') | list %}
+          {% set issued = as_timestamp(now()) | int %}
+          {% if entity and attr and entity not in ['sensor.openquatt_electricity_tariff', 'sensor.openquatt_gas_tariff']
+                and has_value(entity) %}
+            {% set price = states(entity) | trim | replace(',', '.') | float(none) %}
+            {% set expiry = state_attr(entity, attr) %}
+            {% if expiry is not boolean and is_number(expiry) %}
+              {% set source_end = expiry | int(0) %}
+            {% else %}
+              {% set date = as_datetime(expiry, none) %}
+              {% set source_end = as_timestamp(date, 0) | int if date and date.tzinfo else 0 %}
+            {% endif %}
+            {% set valid_until = [source_end, issued + 900] | min %}
+            {% if price is not none and 0 <= price <= 25 and 0 < issued < valid_until <= source_end <= 4294967295 %}
+              {{ '%.6f,EUR-m3,%d,%d' | format(price, issued, valid_until) }}
+            {% else %}
+              unavailable
+            {% endif %}
+          {% else %}
+            unavailable
+          {% endif %}
