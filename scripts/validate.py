@@ -45,6 +45,8 @@ REQUIRED_FILES = {
     "assets/heatpump/Quatt.png",
     "packages/dynamic-cooling.yaml",
     "packages/dynamic-sources.yaml",
+    "packages/external-tariffs.yaml",
+    "docs/tariffs.md",
     "tools/quatt-insights-export/README.md",
     "tools/quatt-insights-export/openquatt_quatt_insights_export.py",
     "tools/quatt-insights-export/openquatt_quatt_insights_export.yaml",
@@ -223,6 +225,16 @@ def main() -> int:
                 f"Invalid top-level conditional section in {relative}: "
                 "use a grid section with visibility conditions"
             )
+
+    external_tariffs = (ROOT / "packages/external-tariffs.yaml").read_text(encoding="utf-8")
+    for carrier, wire_unit in (("electricity", "EUR-kWh"), ("gas", "EUR-m3")):
+        for marker in (
+            f"openquatt_source_{carrier}_tariff:",
+            f"unique_id: openquatt_{carrier}_tariff",
+            f"%.6f,{wire_unit},%d,%d",
+        ):
+            if marker not in external_tariffs:
+                findings.append(f"Missing external tariff contract in packages/external-tariffs.yaml: {marker}")
 
     dynamic_sources = (ROOT / "packages/dynamic-sources.yaml").read_text(encoding="utf-8")
     for marker in sorted(DYNAMIC_SUPPLY_TARGET_PACKAGE_MARKERS):
