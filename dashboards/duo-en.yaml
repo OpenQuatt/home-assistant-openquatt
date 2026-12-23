@@ -150,7 +150,7 @@ views:
 
               - `Resume automatically`: choose the date and time when the regulation should turn itself back on after being temporarily disabled.
 
-              - `Manual cooling`: adds an extra cooling permission on top of CIC and/or HA input.
+              - `Manual cooling`: adds permission to cool.
 
               - `Silent mode override`: sets silent mode to `Schedule`, `On` or `Off`.
 
@@ -1969,10 +1969,10 @@ views:
               <details>
               <summary><strong>Explanation</strong></summary>
 
-              This tab shows the value OpenQuatt uses per signal and the key raw sources. Configure sensor selection and inspect full source diagnostics in the OpenQuatt web app at `http://openquatt.local`, where hardware profile, CIC status, and valid options are evaluated together.
+              This tab shows the value OpenQuatt uses per signal and the key raw sources. Configure sensor selection and inspect full source diagnostics in the OpenQuatt web app at `http://openquatt.local`.
 
               Use this block for:
-              - quick comparison between CIC, local, OpenTherm, and HA Input
+              - quick comparison between local readings, OpenTherm, and HA input
               - validation of the effective control input
               - diagnosis of missing or unexpected source values
 
@@ -1996,8 +1996,6 @@ views:
                     name: Effective room temperature source
                   - entity: sensor.openquatt_room_temperature_selected
                     name: Selected room temperature
-                  - entity: sensor.openquatt_cic_room_temperature
-                    name: Room temperature (CIC)
                   - type: conditional
                     conditions:
                       - entity: switch.openquatt_opentherm_enabled
@@ -2023,8 +2021,6 @@ views:
                     name: Selected water supply temperature
                   - entity: sensor.openquatt_water_supply_temp
                     name: Water supply temperature (ESP)
-                  - entity: sensor.openquatt_cic_water_supply_temp
-                    name: Water supply temperature (CIC)
                   - entity: sensor.openquatt_ha_water_supply_temperature
                     name: Water supply temperature (HA Input)
                   - entity: sensor.openquatt_water_supply_temp_effective_source
@@ -2051,8 +2047,6 @@ views:
                     name: Selected flow rate
                   - entity: sensor.openquatt_flow_average_local
                     name: Flow rate (Outdoor unit)
-                  - entity: sensor.openquatt_cic_flowrate_filtered
-                    name: Flow rate (CIC)
           - type: vertical-stack
             cards:
               - type: heading
@@ -2087,8 +2081,6 @@ views:
                     name: Effective room setpoint source
                   - entity: sensor.openquatt_room_setpoint_selected
                     name: Selected room setpoint
-                  - entity: sensor.openquatt_cic_room_setpoint
-                    name: Room setpoint (CIC)
                   - type: conditional
                     conditions:
                       - entity: switch.openquatt_opentherm_enabled
@@ -2558,7 +2550,7 @@ views:
               <details>
               <summary><strong>Explanation</strong></summary>
 
-              This block shows the direct OpenTherm thermostat link. Use it to verify that OpenQuatt sees thermostat heat/cooling intent and room values without going through CIC or Home Assistant.
+              This block shows the direct OpenTherm thermostat link. Use it to verify that OpenQuatt sees thermostat heat/cooling intent and room values.
 
               Check these first when OT behavior looks wrong:
               - `OpenTherm Enabled`
@@ -2591,17 +2583,6 @@ views:
           - condition: state
             entity: switch.openquatt_opentherm_enabled
             state_not: unavailable
-      - type: grid
-        cards:
-          - type: heading
-            icon: mdi:cloud-check
-            heading_style: title
-            heading: Quatt CiC configuration
-          - type: entities
-            show_header_toggle: false
-            entities:
-              - entity: switch.openquatt_cic_enable_polling
-                name: Enable polling
     cards: []
     header:
       card:
