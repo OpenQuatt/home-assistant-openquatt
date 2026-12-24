@@ -150,7 +150,7 @@ views:
 
               - `Hervat automatisch`: kies een datum en tijd waarop de regeling vanzelf weer wordt ingeschakeld nadat je haar tijdelijk hebt uitgezet.
 
-              - `Handmatige koeling`: telt mee als extra koeltoestemming, bovenop CIC en/of HA-invoer.
+              - `Handmatige koeling`: geeft extra toestemming om te koelen.
 
               - `Stille modus override`: zet stille modus op `Schema`, `Aan` of `Uit`.
 
@@ -2060,14 +2060,14 @@ views:
 
               Deze tab toont per signaal de waarde die OpenQuatt gebruikt en de belangrijkste ruwe bronnen.
 
-              Sensorselectie en volledige brondiagnostiek vind je in de OpenQuatt web-app via `http://openquatt.local`, waar hardwareprofiel, CIC-status en geldige opties samen worden bewaakt.
+              Sensorselectie en volledige brondiagnostiek vind je in de OpenQuatt web-app via `http://openquatt.local`.
 
               Zo controleer je of de effectieve regelinput overeenkomt met wat je verwacht.
 
 
               Gebruik dit blok voor:
 
-              - snelle vergelijking tussen CIC, lokaal, OpenTherm en HA-invoer
+              - snelle vergelijking tussen lokale waarden, OpenTherm en HA-invoer
 
               - validatie van de effectieve regelinput
 
@@ -2096,8 +2096,6 @@ views:
                     name: Effectieve kamertemperatuurbron
                   - entity: sensor.openquatt_room_temperature_selected
                     name: Geselecteerde kamertemperatuur
-                  - entity: sensor.openquatt_cic_room_temperature
-                    name: Kamertemperatuur (CIC)
                   - type: conditional
                     conditions:
                       - entity: switch.openquatt_opentherm_enabled
@@ -2123,8 +2121,6 @@ views:
                     name: Geselecteerde aanvoertemperatuur
                   - entity: sensor.openquatt_water_supply_temp
                     name: Aanvoertemperatuur (ESP)
-                  - entity: sensor.openquatt_cic_water_supply_temp
-                    name: Aanvoertemperatuur (CIC)
                   - entity: sensor.openquatt_ha_water_supply_temperature
                     name: Aanvoertemperatuur (HA-invoer)
                   - entity: sensor.openquatt_water_supply_temp_effective_source
@@ -2151,8 +2147,6 @@ views:
                     name: Geselecteerde flow
                   - entity: sensor.openquatt_flow_average_local
                     name: Flow (buitenunit)
-                  - entity: sensor.openquatt_cic_flowrate_filtered
-                    name: Flow (CIC)
           - type: vertical-stack
             cards:
               - type: heading
@@ -2187,8 +2181,6 @@ views:
                     name: Effectieve setpointbron
                   - entity: sensor.openquatt_room_setpoint_selected
                     name: Geselecteerd kamer setpoint
-                  - entity: sensor.openquatt_cic_room_setpoint
-                    name: Kamer setpoint (CIC)
                   - type: conditional
                     conditions:
                       - entity: switch.openquatt_opentherm_enabled
@@ -2675,7 +2667,7 @@ views:
               <details>
               <summary><strong>Uitleg</strong></summary>
 
-              Dit blok toont de directe OpenTherm-thermostaatkoppeling. Gebruik het om te controleren dat OpenQuatt warmtevraag, koelvraag en kamerwaarden rechtstreeks van de thermostaat ziet, dus buiten CIC of Home Assistant om.
+              Dit blok toont de directe OpenTherm-thermostaatkoppeling. Gebruik het om te controleren dat OpenQuatt warmtevraag, koelvraag en kamerwaarden rechtstreeks van de thermostaat ziet.
 
               Controleer bij afwijkingen eerst:
               - `OpenTherm Enabled`
@@ -2708,17 +2700,6 @@ views:
           - condition: state
             entity: switch.openquatt_opentherm_enabled
             state_not: unavailable
-      - type: grid
-        cards:
-          - type: heading
-            icon: mdi:cloud-check
-            heading_style: title
-            heading: Quatt CiC-configuratie
-          - type: entities
-            show_header_toggle: false
-            entities:
-              - entity: switch.openquatt_cic_enable_polling
-                name: Polling inschakelen
     cards: []
     header:
       card:
